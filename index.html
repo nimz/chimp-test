@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101310">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chimp Test">
+<title>Chimp Test</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#101310;--card:#1a1e1a;--line:#343a33;--muted:#a8b0a6;--lime:#c1fc77;--peach:#ff967a;font:16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#f5f7f1;background:var(--bg)}
+body,h1,h2,p{margin:0}body{min-height:100svh}button,input,select{font:inherit;color:inherit;accent-color:var(--lime)}button,select{border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:hover{filter:brightness(1.14)}button:active{transform:scale(.98)}button:disabled{opacity:.32;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}[hidden]{display:none!important}
+main{width:min(100% - 40px,980px);margin:auto;padding:max(22px,env(safe-area-inset-top)) 0 max(20px,env(safe-area-inset-bottom))}
+header,.row,.between,.control,.step,.tabs,footer,.bar{display:flex;align-items:center}header,.between,.control,footer,.bar{justify-content:space-between}
+header{margin-bottom:clamp(26px,7vh,82px)}.row{gap:9px}.logo{font-weight:800;letter-spacing:-.7px;font-size:20px}.logo svg{color:var(--lime)}.quiet{color:var(--muted);font-size:14px;font-weight:500;padding:10px 0}.quiet:hover{color:white}
+.layout{display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:clamp(30px,6vw,80px)}
+.art{aspect-ratio:1.54;position:relative;overflow:hidden;background-image:radial-gradient(#384335 1.2px,transparent 1.4px);background-size:24px 24px;background-position:center;isolation:isolate}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,#26361c77,transparent 69%);z-index:-1}
+#ape{position:absolute;height:76%;top:12%;left:50%;transform:translateX(-50%);image-rendering:pixelated}
+.art b{position:absolute;font:bold clamp(22px,3vw,38px) monospace;color:var(--lime);line-height:1}.art i{position:absolute;width:7%;aspect-ratio:1;background:#f2f6e9;border-radius:3px}
+h1{font-size:clamp(46px,5.8vw,76px);letter-spacing:-.065em;line-height:1.06;margin:24px 0 14px;font-weight:750}
+p{color:var(--muted);line-height:1.55;font-size:17px;max-width:420px}
+.card,dialog{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.tabs{background:#101310;border-radius:12px;padding:4px;gap:3px;margin-bottom:12px}.tabs button{font-size:14px;font-weight:550;flex:1;padding:12px 2px;color:var(--muted);border-radius:9px}.tabs button[aria-pressed=true]{background:#35432c;color:var(--lime)}
+.control{min-height:58px;gap:6px;border-bottom:1px solid var(--line);font-size:15px;font-weight:500}.step{gap:4px}.step button,.close{width:36px;height:36px;border-radius:10px;background:#30362f;font-size:21px;line-height:1}
+input[type=number]{appearance:textfield;-moz-appearance:textfield;border:none;background:transparent;text-align:center;font:600 16px ui-monospace,monospace;width:46px;padding:0}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#exposure{width:58px;color:var(--lime)}.unit{color:var(--lime);margin-right:8px;font:14px monospace}.range{width:100%;margin:0 0 8px;height:22px}.gridinputs{gap:6px}.gridinputs select,select.mode{background:#30362f;border:0;border-radius:9px;padding:8px;font-size:16px}
+.toggles{display:flex;gap:10px;justify-content:space-between;margin-bottom:8px}.toggles .control{border:0;font-size:14px}.toggles input{width:21px;height:21px;margin:0}#timing{border-bottom:1px solid var(--line)}
+@media(min-width:731px){header{margin-bottom:24px}.control{min-height:50px}footer{margin-top:20px}}
+@media(max-width:370px){.toggles .control{font-size:12px}}
+.primary{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--lime);color:#13220e;font-weight:650;font-size:17px;border-radius:14px;width:100%;min-height:54px;margin-top:6px}
+footer{margin-top:36px;color:var(--muted);font-size:13px}a{color:inherit;text-underline-offset:3px}
+dialog{width:min(92%,490px);max-height:80dvh;color:inherit}dialog::backdrop{background:#000b}h2{font-size:24px;letter-spacing:-.7px}#records>div{padding:14px 0;border-bottom:1px solid var(--line)}small{font-size:13px;color:var(--muted);line-height:1.6}strong{color:var(--lime)}
+#play{position:fixed;inset:0;background:black;display:grid;grid-template-rows:48px 1fr 64px;padding:max(4px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));user-select:none;-webkit-user-select:none;touch-action:none}
+.bar{font-variant-numeric:tabular-nums;color:var(--muted);padding:0 6px;font-size:14px}#field{position:relative;min-height:0;overflow:hidden}.tile{position:absolute;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;color:white;line-height:1;transform:translate(-50%,-50%);font-weight:500}
+.mask.locked .tile{opacity:.75}
+.mask .tile{background:white;color:transparent}.mask.pattern .tile{background:var(--pattern) center/cover}.tile.bad{color:var(--peach)}.tile.good{color:var(--lime)}
+#field.dot:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:white}
+#next{width:auto;padding:0 22px;min-height:46px;margin:0;font-size:16px}#message{font-size:16px;font-weight:600}#finish{text-align:center}#score{font-size:64px;color:var(--lime);letter-spacing:-3px;font-weight:bold;margin:16px 0 0}#finish p{margin:6px auto 22px}
+@media(max-width:730px){
+main{max-width:470px;width:calc(100% - 32px);padding-top:max(12px,env(safe-area-inset-top))}header{margin-bottom:12px}.layout{display:block}.intro{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:20px}.art{width:240px;height:125px}h1{font-size:40px;margin:10px 0 8px}p{font-size:15px;max-width:360px}.card{padding:15px;border-radius:20px}.control{min-height:52px}.tabs{margin-bottom:5px}.tabs button{font-size:13px}.primary{min-height:50px}footer{margin-top:18px;font-size:12px}.step button{width:37px;height:37px}
+}
+@media(max-height:720px) and (max-width:730px){.art{height:78px;width:170px}h1{font-size:32px}.intro{margin-bottom:12px}.control{min-height:48px}header{margin:0}}
+@media(max-height:480px){#play{grid-template-rows:38px 1fr 48px}.bar .close{height:32px}#next{min-height:40px}}
+@media(max-width:730px){
+.intro{display:grid;grid-template-columns:88px 1fr;gap:12px;text-align:left;margin-bottom:14px}
+.intro h1{display:none}.intro .art{width:88px;height:88px}.art b,.art i{display:none}
+.intro p{font-size:14px;line-height:1.45}.control{min-height:48px}
+}
+#reset{justify-content:center;width:100%;min-height:44px;margin:6px 0 -10px}
+#reset:hover,#reset.restored{color:var(--lime)}
+#modeLabel{font-size:15px;font-weight:600;margin-bottom:10px}
+#presets{display:grid;grid-template-columns:.78fr 1.2fr .91fr 1.06fr 1.13fr;gap:1px}
+#presets button{padding-inline:0;min-height:42px}
+@media(max-width:360px),(min-width:731px) and (max-width:820px){#presets button{font-size:12px}}
+#past[open]{display:flex;flex-direction:column;gap:16px}
+#records{overflow-y:auto;overscroll-behavior:contain;color:var(--muted)}
+.danger{background:#ff766e;color:#300503}
+#clearHistory{flex-shrink:0;margin:0}
+#confirmClear p{margin:12px 0 22px;font-size:16px}
+#confirmClear .row button{flex:1;min-height:46px;border-radius:12px;font-weight:600;font-size:15px}
+#cancelClear{background:var(--line)}
+@media(max-width:380px){#confirmClear{padding:18px}}
+</style></head>
+<body>
+<main id="home">
+<header><div class="logo row"><svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor"><rect x="1" y="1" width="11" height="11" rx="2"/><rect x="16" y="1" width="11" height="11" rx="2"/><rect x="1" y="16" width="11" height="11" rx="2"/><circle cx="21.5" cy="21.5" r="4"/></svg>Chimp Test</div>
+<button class="quiet row" id="history"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v6l3 2"/></svg>History</button></header>
+<div class="layout"><section class="intro">
+<div class="art" aria-hidden="true"><canvas id="ape" width="26" height="22"></canvas><b style="top:10%;left:12%">5</b><b style="bottom:14%;right:9%">2</b><b style="top:36%;right:12%">9</b><i style="left:4%;top:54%"></i><i style="right:6%;top:6%"></i><i style="bottom:6%;left:20%"></i></div>
+<h1>Chimp Test</h1>
+<p id="instructions"></p></section>
+<section class="card" aria-label="Game settings">
+<div id="modeLabel">Mode</div>
+<div class="tabs" id="presets" role="group" aria-labelledby="modeLabel"></div>
+<div id="numbers"></div>
+<div class="control"><span>Grid size</span><div class="row gridinputs"><select id="cols" aria-label="Columns"></select> × <select id="rows" aria-label="Rows"></select></div></div>
+<div id="timing"><div id="speed"></div><input id="slider" type="range" class="range" min="20" max="2000" step="10" aria-label="Exposure in milliseconds"></div>
+<div id="wait"></div>
+<label class="control">Hide numbers<select class="mode" id="paced"><option value="timer">After timer</option><option value="tap">On first tap</option></select></label>
+<div id="length"></div>
+<div class="toggles">
+<label class="control">Pattern mask<input type="checkbox" id="pattern"></label>
+<label class="control">Sound effects<input type="checkbox" id="sound"></label>
+</div>
+<button class="primary" id="start">Start test <span aria-hidden="true">→</span></button>
+<button class="quiet row" id="reset" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span aria-live="polite">Reset to defaults</span></button>
+</section></div>
+<footer><span id="summary"></span><a href="https://gwern.net/doc/algernon/2010-cook-2.pdf" target="_blank" rel="noopener">Cook &amp; Wilson (2010) ↗</a></footer>
+</main>
+<section id="play" hidden>
+<div class="bar"><button class="close" id="exit" aria-label="End block">×</button><span id="progress"></span><span id="accuracy"></span></div>
+<div id="field"></div>
+<div class="bar"><div><span id="message" role="status"></span><small id="measured" style="display:block"></small></div><button class="primary" id="next" hidden>Next trial →</button></div>
+</section>
+<dialog id="past"><div class="between"><h2>History</h2><button class="close" aria-label="Close history" onclick="this.closest('dialog').close()">×</button></div><div id="records"></div>
+<button class="primary danger" id="clearHistory">Clear History</button>
+</dialog>
+<dialog id="confirmClear" aria-labelledby="clearTitle" aria-describedby="clearDescription">
+<h2 id="clearTitle">Clear history?</h2>
+<p id="clearDescription">This will permanently delete all your results in this browser. Your settings will stay the same.</p>
+<div class="row"><button id="cancelClear" autofocus>Cancel</button><button class="danger" id="deleteResults">Clear History</button></div>
+</dialog>
+<dialog id="finish"><h2>Block complete</h2><div id="score"></div><p id="report"></p><button class="primary" id="again">Play again</button><button class="quiet" id="back">Back to settings</button></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const pixels=[
+'..........kkkkkk..........',
+'........kkbbbbbbkk........',
+'......kkbbbbbbbbbbkk......',
+'.....kbbbhhhhhhhbbbbk.....',
+'....kbbhhbbbbbbbbbbbbk....',
+'....kbhbbbbbbbbbbbbbbk....',
+'...kbbbbbkkkkkkkkbbbbbk...',
+'...kbbbkkttttttttkkbbbk...',
+'.kkkkbktpppppppppptkbkkkk.',
+'ktttbktpppppppppppptkbtttk',
+'ktsskbtpppkkppppkkptbksstk',
+'ktsskbtpppwkppppwkptbksstk',
+'kttskbtpppkkppppkkptbksttk',
+'.kttkbbtpppppppppptbbkttk.',
+'..kkkbbktpppssppptkbbkkk..',
+'....kbbktppkppkpptkbbk....',
+'.....kktpppppppppptkk.....',
+'......ktppkppppkpptk......',
+'......ktpppkkkkppptk......',
+'.......ktpppppppptk.......',
+'........kkttttttkk........',
+'..........kkkkkk..........']
+const ctx=$('ape').getContext('2d')
+pixels.forEach((line,y)=>[...line].forEach((ch,x)=>{
+ if(ch=='.')return
+ ctx.fillStyle=({k:'#070b08',b:'#774831',h:'#ab6b42',p:'#ffcb8f',t:'#e79862',s:'#b76544',w:'#fff'})[ch]
+ ctx.fillRect(x,y,1,1)
+}))
+const defaults={max:9,count:5,cols:8,rows:5,exposure:210,trials:50,delay:0,pattern:false,paced:'timer'}
+const presets={Test:{},Training:{exposure:650},Delay:{exposure:650,delay:5},Pattern:{pattern:true}}
+function load(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function save(key,data){try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
+let cfg={...defaults,...load('chimp.settings',{})},historyList=load('chimp.blocks',[])
+// Infer the mode for settings saved before the mode selector was added.
+const matchingPreset=Object.keys(presets).find(name=>{
+ const rules={...defaults,...presets[name]}
+ return Object.keys(defaults).every(key=>rules[key]===cfg[key])
+})
+let mode=load('chimp.mode',matchingPreset||'Custom')
+let custom=load('chimp.custom',null)
+function editRules(){
+ mode='Custom'
+ render()
+}
+for(const key of ['rows','cols']){
+ for(let n=2;n<=12;n++)$(key).add(new Option(n,n))
+ $(key).onchange=()=>{cfg[key]=+$(key).value;editRules()}
+}
+function stepper(target,key,label,min,max,step=1,unit=''){
+ const line=document.createElement('div');line.className='control'
+ line.innerHTML='<label for="'+key+'">'+label+'</label><div class="step"><button aria-label="Decrease '+label+'">−</button><input type="number" inputmode="numeric" id="'+key+'" min="'+min+'" max="'+max+'">'+(unit?'<span class="unit">'+unit+'</span>':'')+'<button aria-label="Increase '+label+'">+</button></div>'
+ $(target).append(line)
+ const input=$(key)
+ function set(n){cfg[key]=Math.max(min,Math.min(+input.max,Math.round(n)));editRules()}
+ line.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>set(cfg[key]+(i?step:-step)))
+ input.onchange=()=>set(input.value===''?cfg[key]:+input.value)
+ input.onkeydown=e=>{if(e.key==='Enter')input.blur()}
+}
+stepper('numbers','max','Max digit',2,99)
+stepper('numbers','count','Number of digits',2,99)
+stepper('speed','exposure','Exposure',20,10000,10,'ms')
+stepper('length','trials','Trials per block',1,500)
+stepper('wait','delay','Response delay',0,15,1,'s')
+$('speed').firstChild.style.border='none'
+for(const name of [...Object.keys(presets),'Custom']){
+ const b=document.createElement('button');b.textContent=name
+ b.onclick=()=>{
+  cfg=name==='Custom'?{...(custom??cfg)}:{...defaults,...presets[name]}
+  mode=name
+  render()
+ }
+ $('presets').append(b)
+}
+$('slider').oninput=()=>{cfg.exposure=+$('slider').value;editRules()}
+$('pattern').onchange=()=>{cfg.pattern=$('pattern').checked;editRules()}
+$('paced').onchange=()=>{cfg.paced=$('paced').value;if(cfg.paced==='tap')cfg.delay=0;editRules()}
+let resetTimer
+function clearResetNotice(){
+ clearTimeout(resetTimer)
+ $('reset').classList.remove('restored')
+ $('reset').lastElementChild.textContent='Reset to defaults'
+}
+$('reset').onclick=()=>{
+ cfg={...defaults}
+ mode='Test'
+ custom=null
+ save('chimp.custom',null)
+ $('sound').checked=true
+ save('chimp.sound',true)
+ render()
+ $('reset').classList.add('restored')
+ $('reset').lastElementChild.textContent='Defaults restored'
+ resetTimer=setTimeout(clearResetNotice,1600)
+}
+function render(){
+ clearResetNotice()
+ const limit=Math.min(cfg.max,cfg.cols*cfg.rows)
+ $('count').max=limit;cfg.count=Math.min(cfg.count,limit)
+ for(const key of Object.keys(defaults)){
+  const el=$(key)
+  if(key==='pattern')el.checked=cfg[key];else el.value=cfg[key]
+  if(el.type==='number'){
+   el.parentElement.firstChild.disabled=cfg[key]<=+el.min
+   el.parentElement.lastChild.disabled=cfg[key]>=+el.max
+  }
+ }
+ $('slider').value=cfg.exposure
+ const tap=cfg.paced==='tap'
+ for(const group of [$('wait'),$('timing')]){
+  group.inert=tap
+  group.style.opacity=tap?'.45':''
+ }
+ $('instructions').textContent=tap?'Tap the lowest number to hide the rest. Tap the remaining locations in ascending order.':'Memorize the numbers. '+(cfg.delay?'Wait for the green cue, then tap':'When they disappear, tap')+' their locations from lowest to highest.'
+ $('summary').textContent=cfg.trials+' trial'+(cfg.trials===1?'':'s')+(cfg.delay?' · '+cfg.delay+'s delay':'')+(cfg.pattern?' · Pattern':'')
+ for(const b of $('presets').children){
+  b.setAttribute('aria-pressed',b.textContent===mode)
+ }
+ if(mode==='Custom'){
+  custom={...cfg}
+  save('chimp.custom',custom)
+ }
+ save('chimp.mode',mode)
+ save('chimp.settings',cfg)
+}
+render()
+const field=$('field'),play=$('play')
+let block,phase='home',tiles=[],cursor=0,frame,audio
+const mask='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path stroke="white" stroke-width="6" fill="none" d="M5 5L95 95M5 95L95 5M50 0V100M0 50H100M10 0Q90 55 10 100M90 0Q10 55 90 100M0 20C40 95 60 5 100 80M0 80C40 5 60 95 100 20M20 5H80L20 95H80Z"/></svg>'
+field.style.setProperty('--pattern','url("data:image/svg+xml,'+encodeURIComponent(mask)+'")')
+function sample(size,n){
+ const a=Array.from({length:size},(_,i)=>i)
+ for(let i=0;i<n;i++){
+  const j=i+Math.floor(Math.random()*(size-i))
+  ;[a[i],a[j]]=[a[j],a[i]]
+ }
+ return a.slice(0,n)
+}
+function percent(b){return b.played?Math.round(100*b.correct/b.played)+'%':'—'}
+function progress(){
+ $('progress').textContent='Trial '+Math.min(block.played+(phase==='review'?0:1),cfg.trials)+' / '+cfg.trials
+ $('accuracy').textContent=percent(block)
+}
+let exposureEstimate
+$('sound').checked=load('chimp.sound',true)
+function enableAudio(){
+ if(!$('sound').checked)return
+ try{
+  audio??=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'})
+  if(audio.state!=='running')audio.resume().catch(()=>{})
+ }catch{}
+}
+function note(hz,duration,offset=0,end=hz,volume=.12,type='sine'){
+ if(!$('sound').checked||!audio||audio.state==='closed')return
+ const t=audio.currentTime+offset
+ const osc=audio.createOscillator(),gain=audio.createGain()
+ osc.type=type
+ osc.frequency.setValueAtTime(hz,t)
+ osc.frequency.exponentialRampToValueAtTime(end,t+duration*.7)
+ gain.gain.setValueAtTime(0,t)
+ gain.gain.linearRampToValueAtTime(volume,t+.004)
+ gain.gain.exponentialRampToValueAtTime(.0001,t+duration)
+ osc.connect(gain).connect(audio.destination)
+ osc.start(t);osc.stop(t+duration+.01)
+}
+function feedback(kind,step=0){
+ if(kind==='miss'){
+  note(230,.24,0,95,.15,'triangle')
+  note(155,.2,.065,80,.08)
+ }else{
+  // Ascend by sequence position. Compress longer scales into two octaves.
+  const semitones=cfg.count<=15
+   ? [0,2,4,5,7,9,11][step%7]+12*Math.floor(step/7)
+   : 24*step/(cfg.count-1)
+  const hz=523.25*2**(semitones/12)
+  note(hz,.16,0,hz,.14)
+  note(hz*2,.07,0,hz*2,.035)
+  if(kind==='complete'){
+   note(hz*1.25,.18,.085)
+   note(hz*1.5,.32,.17)
+  }
+ }
+}
+$('sound').onchange=()=>{
+ clearResetNotice()
+ save('chimp.sound',$('sound').checked)
+ enableAudio()
+ if($('sound').checked)feedback('tap')
+}
+function cue(){
+ $('message').textContent='Tap now';$('message').style.color='var(--lime)'
+ note(740,.16)
+}
+function start(){
+ enableAudio()
+ block={rules:{...cfg},played:0,correct:0,time:Date.now()}
+ $('home').hidden=true;play.hidden=false;document.body.style.overflow='hidden'
+ trial()
+}
+function trial(){
+ cancelAnimationFrame(frame)
+ exposureEstimate=null
+ $('measured').textContent=''
+ phase='fixation';cursor=0;progress()
+ $('message').textContent='';$('next').hidden=true
+ field.className='dot';field.replaceChildren()
+ const cells=sample(cfg.cols*cfg.rows,cfg.count)
+ const values=sample(cfg.max,cfg.count).map(n=>n+1).sort((a,b)=>a-b)
+ const width=field.clientWidth,height=field.clientHeight
+ const w=width/cfg.cols,fullRow=height/cfg.rows
+ // Center tall portrait grids, keeping at least 72% of the field for wide custom grids.
+ const portrait=height>width
+ const h=portrait?Math.min(fullRow,Math.max(1.8*w,.72*fullRow)):fullRow
+ const top=(height-h*cfg.rows)/2
+ const cellSize=Math.min(w,h)
+ const side=cellSize*(portrait ? .86 : .74)
+ tiles=values.map((value,i)=>{
+  const cell=cells[i],el=document.createElement('div')
+  el.className='tile';el.textContent=value
+  const x=(cell%cfg.cols+.5)*w,y=top+(Math.floor(cell/cfg.cols)+.5)*h
+  const fontSize=portrait ? cellSize*(value>9 ? .73 : .96) : side*(value>9 ? .76 : .95)
+  Object.assign(el.style,{left:x+'px',top:y+'px',width:side+'px',height:side+'px',fontSize:fontSize+'px'})
+  return {el,value,x,y,dx:Math.min(w/2,side/2+7),dy:Math.min(h/2,side/2+7)}
+ })
+ let since,prev,interval=16.67
+ function tick(now){
+  if(prev && now-prev>4 && now-prev<25)interval=interval*.8+(now-prev)*.2
+  prev=now;since??=now
+  if(phase==='fixation' && now-since>=450){
+   field.className='';field.append(...tiles.map(t=>t.el));phase='visible';since=now
+   if(cfg.paced==='tap')return
+  }else if(phase==='visible' && now-since>=cfg.exposure-interval/2){
+   exposureEstimate=now-since
+   hide();since=now
+   if(!cfg.delay)return
+   phase='locked';field.classList.add('locked');$('message').style.color='var(--muted)';$('message').textContent='Wait…'
+  }else if(phase==='locked' && now-since>=cfg.delay*1000){
+   phase='recall';field.classList.remove('locked');cue();return
+  }
+  frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+}
+function hide(){
+ phase='recall';field.className=cfg.pattern?'mask pattern':'mask'
+ for(const t of tiles)t.el.textContent=''
+}
+field.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||!(phase==='recall'||(phase==='visible'&&cfg.paced==='tap')))return
+ e.preventDefault()
+ const r=field.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
+ const i=tiles.findIndex((t,j)=>j>=cursor&&Math.abs(t.x-x)<t.dx&&Math.abs(t.y-y)<t.dy)
+ if(i<0)return
+ if(phase==='visible')hide()
+ if(i===cursor){
+  tiles[cursor++].el.remove()
+  if(cursor<tiles.length){feedback("tap",cursor-1);return}
+ }
+ const won=cursor===tiles.length
+ feedback(won?'complete':'miss',cursor-1)
+ if(exposureEstimate!==null)$('measured').textContent='≈ '+Math.round(exposureEstimate)+' ms exposure'
+ if(!won){
+  field.className=''
+  for(const t of tiles)t.el.textContent=t.value
+  tiles[cursor].el.classList.add('good');tiles[i].el.classList.add('bad')
+ }
+ phase='review';block.played++;if(won)block.correct++
+ block.time=Date.now()
+ if(block.played===1)historyList.unshift(block)
+ historyList=historyList.slice(0,500);save('chimp.blocks',historyList)
+ progress()
+ $('message').style.color=won?'var(--lime)':'var(--peach)'
+ $('message').textContent=won?'Correct':'Next was '+tiles[cursor].value
+ $('next').textContent=block.played===cfg.trials?'Results →':'Next trial →'
+ $('next').hidden=false
+}
+function leave(){
+ cancelAnimationFrame(frame);phase='home';play.hidden=true;$('home').hidden=false
+ field.replaceChildren();document.body.style.overflow=''
+}
+function advance(){
+ if(phase==='paused')return trial()
+ if(phase!=='review')return
+ if(block.played<cfg.trials)return trial()
+ leave();$('score').textContent=percent(block)
+ $('report').textContent=block.correct+' of '+block.played+' trials completely correct.'
+ $('finish').showModal()
+}
+function pause(){
+ if(['home','paused','review'].includes(phase))return
+ cancelAnimationFrame(frame);phase='paused';field.className='';field.replaceChildren()
+ $('message').textContent='Paused';$('message').style.color='white'
+ $('next').textContent='Resume';$('next').hidden=false
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+window.addEventListener('orientationchange',pause)
+window.addEventListener('resize',()=>{if(phase==="fixation")trial();else pause()})
+document.onkeydown=e=>{
+ if(phase==='home'||e.repeat)return
+ if(e.key==='Escape')leave()
+ if(e.key===' '||e.key==='Enter'){e.preventDefault();advance()}
+}
+$('start').onclick=start;$('next').onclick=()=>{enableAudio();advance()};$('exit').onclick=leave
+$('again').onclick=()=>{$('finish').close();start()}
+$('back').onclick=()=>$('finish').close()
+function renderHistory(){
+ $('clearHistory').disabled=!historyList.length
+ const records=$('records');records.replaceChildren()
+ if(!historyList.length)records.textContent='Finish a trial to see your results here.'
+ for(const b of historyList){
+  const r=b.rules,div=document.createElement('div'),title=document.createElement('strong'),details=document.createElement('small')
+  title.textContent=percent(b)+' · '+b.correct+'/'+b.played+' correct'+(b.played<r.trials?' · Partial':'')
+  details.textContent=r.count+' of 1–'+r.max+' · '+r.cols+'×'+r.rows+' · '+(r.paced==='tap'?'First tap':r.exposure+' ms')+(r.delay?' · '+r.delay+'s delay':'')+(r.pattern?' · Pattern':'')
+  const time=document.createElement('small');time.textContent=new Date(b.time).toLocaleString()
+  div.append(title,document.createElement('br'),details,document.createElement('br'),time);records.append(div)
+ }
+}
+$('history').onclick=()=>{
+ renderHistory()
+ $('past').showModal()
+}
+$('clearHistory').onclick=()=>$('confirmClear').showModal()
+$('cancelClear').onclick=()=>$('confirmClear').close()
+$('deleteResults').onclick=()=>{
+ historyList=[]
+ save('chimp.blocks',historyList)
+ $('confirmClear').close()
+ renderHistory()
+ $('past').querySelector('.close').focus()
+}
+window.addEventListener('storage',event=>{
+ if(event.key!=='chimp.blocks')return
+ historyList=load('chimp.blocks',[])
+ if($('past').open)renderHistory()
+})
+</script></body></html>
